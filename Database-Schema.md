@@ -1,1 +1,1 @@
-Hello from Database Schema!
+<img src="DB-Schema.png">
