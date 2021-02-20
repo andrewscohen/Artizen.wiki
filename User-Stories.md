@@ -1,306 +1,97 @@
-# General User Not Logged In
+## User Auth
 
----
+As a user without an account, I want to sign up for an account via a form so that I can log in.
 
-As an unauthorized user, I want to be able to access reviews for books, so that I can find the worst book to read without needing an account.
+- What information do I need to sign up?
 
-## Questions - General User Not Logged In
+  - Users will need to provide their first and last name, email address, username, and a password to register.
 
-- what will unathorized users stil be able to do on the site?
-  - they should be able to read reviews and comments but not create them
-  - they should be able to search books
-- do we want them to see other user's bookshelves if you yourself are not a user?
-  - by default yes, but as a bonus feature users can set their profile to private so that only authorized users can see bookshelves
+- Where am I redirected after signing up?
 
-## Acceptance Criteria - General User Not Logged In
+  - Users will be redirected to their personal dashboard
 
-- given that we are an unathorized user
+- What happens if I enter a username or email that is already in use?
+  - Users will be stopped from creating an account with an existing email or username
 
-  - when an unathorized user runs a search
-    - then it should request information from the server on the '/search' route
+As a user with an account, I want to log in to my account.
 
-- given that we are an unathorized user
+- What information do I need to log in?
 
-  - when we select a book
-    - then the server should activate the /books/:id route
+  - Users can enter either their username or email along with their password
 
-# Login
+- Where am I redirected after successfully logging in?
 
----
+  - Users will be redirected to their personal dashboard
 
-As an unauthorized user, I want to be able to login to the website via a form, so that I can access my private information.
+- What happens if I try to log in with the wrong credentials?
 
-## Login Questions
+  - Users will be given a message telling them their credentials weren't valid
 
-- Will the user enter a username or an email address to login?
+- If I'm on the log in page but I don't have an account, what can I do to sign up?
+  - Users can click a link on the login form to be redirect to the signup page
 
-  - User will login via email and password.
+As a logged-in user, I want to be able to log out.
 
-- What routes should we use for login?
+- How can I log out of my session?
+  - Users can click the "Log Out" button in the navbar dropdown to log out
 
-  - User will login via /login route
+As a user without an account, I want to be able to test out the website.
 
-- Where should the user be redirected after login?
+- How can I log in without creating an account?
+  - Users can click the "Demo User" button on the login form
 
-  - User will be redirected to the "/" route
+## Art Map (Google Maps API)
 
-- Will we allow OAuth authentication via a third party?
+I want to be able to search for art locations.
 
-  - Not yet -- we haven't learned it
+- How would I be able to search for art locations?
 
-- What happens if the user doesn't exist yet?
+  - Users can enter cities into the search bar that persists in the navbar, regardless of whether or not they have an account
 
-  - Display the message User authentication failed. Please try again.
+- How will search results be displayed?
 
-- What happens if the user enters the wrong password?
+  - After a user performs a search, a map will be populated with art locations for the searched city
+  - Art locations will also be displayed in a list format
 
-  - Display the message User authentication failed. Please try again.
+- What can I do with the search results?
+  - Users can click on either the map item or list item of their choosing to be redirected to the art location's detail page
 
-- Should this story include allowing a user to reset their password?
+## User Profile
 
-  - Not yet -- maybe in a future story
+As a logged-in user, I want to be able to view a user profile that displays art walks and locations created by that user.
 
-- Should logging in use session-based or use token-based authentication?
-  - We will use token-based authorization for now
+- If I'm on my own user profile, what additional functionality do I have access to?
+  - I can create, edit, or delete art walks
 
-## Login Acceptance Criteria
+## Create A New Location (Form)
 
-1. **Given** that I'm a logged-out user
+As a logged-in user, I want to be able to create a new art location.
 
-   - **When** I'm on the /login route
-   - **Then** there will be a login form with an email and password field and a "Login" button to submit the form.
+- How would I be able to create a new art location?
 
-2. **When** I try to fill out the form with an invalid email and password combination and press Enter or press the "Login" button
+  - Users can click a button either on their profile page or the navbar to be redirected to a form page to create a new location.
 
-   - **Then** at the top of the form, I will see a message User authentication failed. Please try again.
+- What information do I need to supply to create a new location?
 
-3. **When** I try to fill out the form with an email that doesn't exist in the system and press Enter or press the "Login" button
+  - Users will need to provide a photo, street address, city, state, ZIP code, and optionally a title, description, and the artist of the artwork
 
-   - **Then** at the top of the form, I will see a message User authentication failed. Please try again.
+- What happens once I successfully submit the form to create a new location?
+  - Users will be redirected to the newly created location's detail page
 
-4. **When** I try to fill out the form with a valid email and password and press Enter or press the "Login" button
+## Location Detail Page
 
-   - **Then** I will be redirected to the homepage at the "/" route.
+As a user with or without an account, I want to be able to view an art location's detail page.
 
-5. **Given** that I am a logged-in user
+- What can I see on the detail page for a given art location?
+  - The art location's detail page will display a photo of the artwork along with its address and potentially a title, description, and the artist.
+  - Art location detail pages will also display a list of comments
 
-   - **When** I refresh the homepage at the "/" route
-   - **Then** I will still be logged in
+As a logged-in user, I want to be able to modify or delete my created art locations.
 
-6. **Given** that I am an unathorized user
-   - **When** I am at the "/login" route
-   - **Then** I can click a button to register an account at the "/register" route
+- If I created an art location, how can I edit its page?
+  - If a user is looking at a detail page for a location they created, they'll be able to click an "Edit" button
 
-# Signup
+As a logged-in user, I want to be able to write comments on art location pages.
 
----
-
-As an unauthorized user, I want to be able to sign up for the website via a signup form, so that I can access Bad Reads.
-
-## Signup Questions
-
-- Will the user enter a username and an email address to signup?
-
-  - The user will need a username (alias) and an email address to signup
-
-- Will we confirm their password during signup?
-
-  - Yes. We will require the user to enter their password twice.
-
-- What routes should we use for signup?
-
-  - We will use "/register" route
-
-- Where should the user be redirected after signup?
-
-  - The user should be redirected to "/" route
-
-- Will we allow OAuth authentication via a third party?
-
-  - Not yet -- maybe in a future story
-
-- What happens if the user with the username or email already exists?
-
-  - If the username exists, the user will be prompted with a message that says "That username already exists, please choose another"
-  - If the email exists, the user will be prompted with a message that says "That email already exists, please choose another"
-  - The correct form fields will not reset except for the ones that drew an error
-
-- What happens if the user enters the wrong password confirmation?
-  - The user will be prompted with a message that says "Passwords must match, learn to read before proceeding. This website is lost on you."
-
-## Signup Acceptance Criteria
-
-1. **Given** that I'm a user who has not signed up yet and
-
-   - **When** I'm on the /signup route
-   - **Then** there will be a signup form with an email, username, and password field and a "Sign Up" button to submit the form.
-
-2. **When** I try to fill out the form with an email or username that already exists with a valid password and press Enter or press the "Sign Up" button
-
-   - **Then** at the top of the form, I will see a red message User with that email or username already exists.
-
-3. **When** I try to fill out the form with a password shorter than 6 characters and press Enter or press the "Sign Up" button
-
-   - **Then** at the top of the form, I will see a red message Password must be at least 6 characters long.
-
-4. **When** I try to fill out the form with a valid email, username, and password and press Enter or press the "Sign Up" button
-
-   - **Then** I will be redirected to the homepage at the / route.
-
-5. **Given** that I am a user that just signed up
-   - **When** I refresh the homepage at the / route
-   - **Then** I will still be logged in
-
-# Demo User
-
----
-
-As a first-time user who just wants to demo Bluebird, I want to be able to try out the site with a demo user login via a single button click on the login and signup form, so that I can access Bluebird without having to go through the trouble of creating a new account.
-
-## Demo User Questions
-
-- Will the user enter a username or an email address to login?
-
-  - User will login via email 'demo@demo.com' and password 'password'
-
-- What routes should we use for login?
-
-  - User will login via /login route
-
-- Where should the user be redirected after login?
-
-  - User will be redirected to the "/" route
-
-- Will we allow OAuth authentication via a third party?
-
-  - Not yet -- we haven't learned it
-
-- What happens if the user doesn't exist yet?
-
-  - Display the message User authentication failed. Please try again.
-
-- What happens if the user enters the wrong password?
-
-  - Display the message User authentication failed. Please try again.
-
-- Should this story include allowing a user to reset their password?
-
-  - Not yet -- maybe in a future story
-
-- Should logging in use session-based or use token-based authentication?
-  - We will use token-based authorization for now
-
-## Demo User Acceptance Criteria
-
-1. **Given** that I'm a logged-out user
-
-   - **When** I'm on the /login route
-   - **Then** there will be a login form with an email and password field and a "Login" button to submit the form.
-
-2. **Given** that I am a logged-in user
-
-   - **When** I refresh the homepage at the "/" route
-   - **Then** I will still be logged in
-
-# Logout
-
----
-
-As a logged-in user, I want to logout via a button on the navigation bar, so that I can hide my account information to the rest of the users on this device.
-
-## Logout Questions
-
-- how will the user logout?
-
-  - by clicking a logout button
-
-- where will the user redirect after logging out?
-
-  - redirect to the root '/' route as an unathorized user
-
-## Logout Acceptance Criteria
-
-1. **Given** that im a logged-in user
-
-   - **When** I hit the logout button
-   - **Then** the server will activate the '/logout' path and redirect to home page as unathorized user
-
-2. **Given** that im a logged-in user
-
-   - **When** I hit the logout button
-   - **Then** the server will redirect to the root '/' route
-
-# Feature 1
-
-## Feature 1 Questions
-
-
-
-## Feature 1 Acceptance Criteria
-
-1. **Given**
-
-   - when
-   - then
-
-2. **Given**
-
-   - when
-   - then
-
-# Feature 2
-
----
-
-## Feature 2 Questions
-
-
-## Feature 2 Acceptance Criteria
-
-1. **Given**
-
-   - when
-   - then
-
-2. **Given**
-
-   - when
-   - then
-
-# Feature 3
-
----
-
-## Feature 3 Questions
-
-
-
-## Feature 3 Acceptance Criteria
-
-1. **Given**
-
-   - when
-   - then
-
-2. **Given**
-
-   - when
-   - then
-
-# Feature 4
-
-## Feature 4 Questions
-
-
-
-## Feature 4 Acceptance Criteria
-
-1. **Given**
-
-   - when
-   - then
-
-2. **Given**
-
-   - when
-   - then
+- How can I write a comment on an art location's page?
+  - Users can enter their comment into a textarea displayed above the list of comments
