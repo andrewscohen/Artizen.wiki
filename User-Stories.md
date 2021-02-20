@@ -86,10 +86,14 @@
   - The art location's detail page will display a photo of the artwork along with its address and potentially a title, description, and the artist.
   - Art location detail pages will also display a list of comments
 
-**As a logged-in user, I want to be able to modify or delete my created art locations.**
+**As a logged-in user, I want to be able to modify my created art locations.**
 
 - If I created an art location, how can I edit its page?
+
   - If a user is looking at a detail page for a location they created, they'll be able to click an "Edit" button
+
+- How can I delete one of my locations?
+  - Currently, users do not have the option to delete art locations.
 
 **As a logged-in user, I want to be able to write comments on art location pages.**
 
