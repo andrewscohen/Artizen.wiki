@@ -17,7 +17,7 @@
 - User photo creation of new location
 - Optional title and an optional brief description
 - If no title then the street address is displayed
-- Location - (GPS, Street Name, Address, etc)
+- Location - (GPS, Street Name, Address, City, State, Zip, etc)
 
 ##  Location Info View
 - Location - (GPS, Street Name, Address, etc)
