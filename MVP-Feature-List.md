@@ -12,6 +12,7 @@
 ## User Profile
 - Logged in user can create edit and delete art walk
 - View art walks and "photos added" <-Bonus
+- View locations created by logged in user
 
 ## Create A New Location (Form)
 - User photo upload of new location
