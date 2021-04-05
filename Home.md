@@ -1,1 +1,1 @@
-Welcome to the appmap wiki!
+Welcome to the Artizen wiki!
